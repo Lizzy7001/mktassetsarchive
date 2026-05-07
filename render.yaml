@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: marketing-material-archive
+    runtime: node
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data/data
+      - key: UPLOADS_DIR
+        value: /var/data/uploads
+      - key: STORAGE_LIMIT_BYTES
+        value: 1073741824
+    disk:
+      name: archive-data
+      mountPath: /var/data
+      sizeGB: 1
